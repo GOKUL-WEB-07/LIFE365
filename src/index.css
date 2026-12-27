@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #F8F7F3;
+  --color-primary: #244C3B;
+  --color-primary-light: #2E614B;
+  --color-secondary: #A7B7A0;
+  --color-secondary-soft: #E6ECE3;
+  --color-text: #252824;
+  --color-muted: #858980;
+  --color-card: #FFFFFF;
+  --color-border: #EAEAE4;
+  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-serif: "Playfair Display", Georgia, Cambria, serif;
+}
+
+@layer base {
+  html {
+    background-color: #F8F7F3;
+    color: #252824;
+    font-family: var(--font-sans);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: #F8F7F3;
+  }
+
+  button, a, input, select, textarea {
+    outline-color: #244C3B;
+  }
+}
+
+.card-surface {
+  background-color: #FFFFFF;
+  border: 1px solid #EAEAE4;
+  border-radius: 1rem;
+  box-shadow: 0 1px 2px rgba(37, 40, 36, 0.03);
+}
+
+.font-display {
+  font-family: var(--font-serif);
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #D5D7CF;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #A7B7A0;
+}
+
+/* Safe area padding for mobile bottom nav */
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 220ms ease-out forwards;
+}
